@@ -1,0 +1,53 @@
+<!-- Simplified Products Component demonstrating many2one relationships -->
+<div class="container mt-4">
+  <h3 class="section-title text-center mb-4">Our Products</h3>
+  
+  <!-- Loading state -->
+  <div *ngIf="loading" class="text-center">
+    <p>Loading products...</p>
+  </div>
+
+  <!-- Products Grid -->
+  <div *ngIf="!loading" class="row">
+    <div *ngFor="let product of products" class="col-lg-4 col-md-6 mb-4">
+      <div class="card h-100">
+        <img [src]="product.image" [alt]="product.name" class="card-img-top">
+        
+        <div class="card-body">
+          <h5 class="card-title">{{ product.name }}</h5>
+          
+          <!-- Display many2one relationships -->
+          <p class="text-muted mb-1">
+            <strong>Brand:</strong> {{ product.brand?.name || 'N/A' }}
+            <span *ngIf="product.brand?.country"> ({{ product.brand.country }})</span>
+          </p>
+          <p class="text-muted mb-2">
+            <strong>Category:</strong> {{ product.category?.name || 'N/A' }}
+          </p>
+          
+          <!-- Rating -->
+          <div class="text-warning mb-2">
+            <span *ngFor="let star of getStars(product.rating)">
+              {{ star === 'filled' ? '★' : '☆' }}
+            </span>
+          </div>
+          
+          <p class="card-text">{{ product.description }}</p>
+          <p class="product-price">
+            <strong>Price:</strong> {{ product.price }} <span class="product-price-currency">$</span>
+          </p>
+          
+          <!-- Action Buttons -->
+          <div class="d-grid gap-2">
+            <button class="btn btn-warning btn-sm" (click)="addToFavourite(product.id)">
+              Add to Favourite
+            </button>
+            <button class="btn btn-primary btn-sm" (click)="addToCart(product.id)">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
